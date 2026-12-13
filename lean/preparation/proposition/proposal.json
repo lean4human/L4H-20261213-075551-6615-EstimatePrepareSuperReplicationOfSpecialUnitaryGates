@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $d\\ge 2$. An unknown $U\\in\\mathrm{SU}(d)$ induces the gate channel $\\mathcal U_U(X)=UXU^\\dagger$. An estimate-and-prepare protocol queries that channel $N$ times, obtains a classical outcome $\\ell$ specifying an estimate $V_\\ell\\in\\mathrm{SU}(d)$ and prepares $M_N$ copies of the channel induced by $V_\\ell$. The resulting channel averages over all outcomes.",
+      "id": "gate-family-and-classical-estimate",
+      "lean_fragment": "def gateIsSpecialUnitary {d : ℕ} (U : GateMatrix d) : Prop :=\n  U.conjTranspose * U = 1 ∧ U.det = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel Choi matrix $J_i$ in the tester pairing is unnormalized, with $J_i\\succeq 0$ and $\\operatorname{Tr}_{\\mathrm{out}}J_i=I_d$.",
+      "id": "channel-choi-operators",
+      "lean_fragment": "def isGateChannelChoi {d : ℕ} (J : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Prop :=\n  J.PosSemidef ∧\n    ∀ r r' : Fin d,\n      ∑ o : Fin d, J (r, o) (r', o) = if r = r' then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite-outcome scalar tester has positive semidefinite matrices $W_\\ell$ on the tensor product of all query input and output spaces. In the paper's general process model the total tester is normalized for every independent tuple of channel Choi matrices. In a fixed basis, the probabilities are\n\n$$\n  p_\\ell(J_1,\\ldots,J_N)\n     = \\operatorname{tr}\\!\\left(\n         W_\\ell (J_1\\otimes\\cdots\\otimes J_N)^{\\mathsf T}\n       \\right),\n  \\qquad\n  \\sum_\\ell p_\\ell(J_1,\\ldots,J_N)=1.\n$$",
+      "id": "deterministic-tester-and-query-pairing",
+      "lean_fragment": "def gateTesterInput {d N : ℕ}\n    (J : Fin N → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    TesterMatrix d N :=\n  fun x y => ∏ i : Fin N, J i (x i) (y i)\n\n/-- The scalar-output Choi pairing from the process representation. -/\ndef gateTesterWeight {d N : ℕ} (W : TesterMatrix d N)\n    (J : Fin N → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℂ :=\n  Matrix.trace (W * (gateTesterInput J).transpose)\n\n/-- Each outcome is completely positive and the total process is deterministic. -/\ndef isGateTester {d N L : ℕ} (W : Fin L → TesterMatrix d N) : Prop :=\n  (∀ l : Fin L, (W l).PosSemidef) ∧\n    ∀ J : Fin N → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      (∀ i : Fin N, isGateChannelChoi (J i)) →\n        ∑ l : Fin L, gateTesterWeight (W l) J = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the actual queries all $J_i$ are the Choi matrix of $\\mathcal U_U$. Write $p_\\ell(U)$ for the resulting outcome probability. The fidelity uses normalized Choi states and the paper's square-root convention. The Choi state of the ideal output is pure, so the fidelity of the prepared mixture is\n\n$$\n F_{\\mathrm{CJ}}\\!\\left(\n    \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n    \\mathcal U_U^{\\otimes M_N}\n \\right)\n   = \\sqrt{\\sum_\\ell p_\\ell(U)\n       \\left(\\frac{|\\operatorname{tr}(U^\\dagger V_\\ell)|^2}{d^2}\\right)^{M_N}} .\n$$",
+      "id": "global-root-choi-fidelity",
+      "lean_fragment": "noncomputable def unitaryGateOverlap {d : ℕ} (U V : GateMatrix d) : ℝ :=\n  Complex.normSq (Matrix.trace (U.conjTranspose * V)) / (d : ℝ) ^ 2\n\n/-- The paper uses root fidelity. Its square is linear in the prepared\nmixture because the ideal unitary channel has a pure Choi state. -/\nnoncomputable def estimatePrepareFidelity {d N L : ℕ} (M : ℕ)\n    (W : Fin L → TesterMatrix d N) (estimate : Fin L → GateMatrix d)\n    (U : GateMatrix d) : ℝ :=\n  Real.sqrt (∑ l : Fin L,\n    (gateTesterWeight (W l) (fun _ : Fin N => unitaryGateChoi U)).re *\n      (unitaryGateOverlap U (estimate l)) ^ M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Finite outcomes suffice for the limit. For each fixed $d$ and output count, the powered overlap in the formula is uniformly continuous on $\\mathrm{SU}(d)\\times\\mathrm{SU}(d)$. Partition the estimates into finitely many measurable cells of sufficiently small diameter, aggregate the tester effects in each cell and prepare the gate of a representative. The change in squared fidelity can be made arbitrarily small uniformly in $U$.",
+      "id": "finite-classical-outcomes",
+      "lean_fragment": "∃ (L : ℕ) (W : Fin L → TesterMatrix d N)\n              (estimate : Fin L → GateMatrix d),\n              isGateTester W ∧\n              (∀ l : Fin L, gateIsSpecialUnitary (estimate l)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $0<\\delta<1$, set $M_N=\\lfloor N^{2-\\delta}\\rfloor$.",
+      "id": "copy-count-and-exponent-range",
+      "lean_fragment": "∀ δ : ℝ, 0 < δ → δ < 1 →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N₀ : ℕ, 1 ≤ N₀ ∧\n          ∀ N : ℕ, N₀ ≤ N →\n            ∃ (L : ℕ) (W : Fin L → TesterMatrix d N)\n              (estimate : Fin L → GateMatrix d),\n              isGateTester W ∧\n              (∀ l : Fin L, gateIsSpecialUnitary (estimate l)) ∧\n              ∀ U : GateMatrix d, gateIsSpecialUnitary U →\n                1 - ε ≤ estimatePrepareFidelity\n                  (Nat.floor (Real.rpow (N : ℝ) (2 - δ))) W estimate U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist deterministic estimate-and-prepare protocols $\\mathsf P_{N,M_N}$, independent of the unknown gate, whose worst-case global Choi–Jamiołkowski fidelity satisfies\n\n$$\n  \\lim_{N\\to\\infty}\\inf_{U\\in\\mathrm{SU}(d)}\n  F_{\\mathrm{CJ}}\\!\\left(\n      \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n      \\mathcal U_U^{\\otimes M_N}\n  \\right)=1.\n$$",
+      "id": "uniform-worst-case-limit",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n        ∃ N₀ : ℕ, 1 ≤ N₀ ∧\n          ∀ N : ℕ, N₀ ≤ N →\n            ∃ (L : ℕ) (W : Fin L → TesterMatrix d N)\n              (estimate : Fin L → GateMatrix d),\n              isGateTester W ∧\n              (∀ l : Fin L, gateIsSpecialUnitary (estimate l)) ∧\n              ∀ U : GateMatrix d, gateIsSpecialUnitary U →\n                1 - ε ≤ estimatePrepareFidelity\n                  (Nat.floor (Real.rpow (N : ℝ) (2 - δ))) W estimate U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the classical estimate and deterministic preparation, the required uniform bound on global Choi fidelity, and the query and output counts. It makes explicit how the asymptotic requirement can be tested on a sequence of finite outcome measurements.",
+      "credit": "Pavel Sekatski, Yelena Guryanova, Naga Bhavya Teja Kothakonda and Michalis Skotiniotis posed the conjecture and established the qubit and qubit phase gate cases. Chiribella, Yang and Huang supplied the coherent universal protocol discussed in the paper. The estimate and prepare extension is the question registered here.",
+      "motivation": "The qubit result shows that a classical gate estimate can support replication with the number of outputs growing at powers arbitrarily close to two. The authors ask whether this remains possible in every fixed dimension with joint fidelity tending to one uniformly over the unknown gate.",
+      "statement": "Fix an integer $d\\ge 2$. An unknown $U\\in\\mathrm{SU}(d)$ induces the gate channel $\\mathcal U_U(X)=UXU^\\dagger$. An estimate-and-prepare protocol queries that channel $N$ times, obtains a classical outcome $\\ell$ specifying an estimate $V_\\ell\\in\\mathrm{SU}(d)$ and prepares $M_N$ copies of the channel induced by $V_\\ell$. The resulting channel averages over all outcomes.\n\nFor every fixed $0<\\delta<1$, set $M_N=\\lfloor N^{2-\\delta}\\rfloor$. Do there exist deterministic estimate-and-prepare protocols $\\mathsf P_{N,M_N}$, independent of the unknown gate, whose worst-case global Choi–Jamiołkowski fidelity satisfies\n\n$$\n  \\lim_{N\\to\\infty}\\inf_{U\\in\\mathrm{SU}(d)}\n  F_{\\mathrm{CJ}}\\!\\left(\n      \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n      \\mathcal U_U^{\\otimes M_N}\n  \\right)=1.\n$$",
+      "title": "Estimate-and-prepare super-replication of special unitary gates"
+    },
+    "zh": {
+      "contribution": "形式化命题明确规定经典估计、确定性制备、查询和输出份数，以及整体 Choi 保真度对所有未知门应达到的一致下界。它给出以有限结果测量表述该渐近要求的方式。",
+      "credit": "帕维尔·塞卡茨基、叶莲娜·古里亚诺娃、纳加·巴维亚·特贾·科塔孔达和米哈利斯·斯科蒂尼奥蒂斯提出猜想，并证明二能级酉门及其相位门情形。论文回顾了 Chiribella、Yang 和 Huang 的相干通用协议。本题登记原作者提出的估计后制备推广。",
+      "motivation": "二能级情形表明，未知酉门的经典估计可支持复制，输出份数的增长指数能任意接近二。作者询问这能否推广到每个固定维数，并使整体保真度对所有未知门一致趋于一。",
+      "statement": "固定整数 $d\\ge 2$。未知矩阵 $U\\in\\mathrm{SU}(d)$ 所诱导的酉门信道为 $\\mathcal U_U(X)=UXU^\\dagger$。估计后制备协议查询该信道 $N$ 次，得到一个给出估计 $V_\\ell\\in\\mathrm{SU}(d)$ 的经典结果 $\\ell$，随后制备 $M_N$ 份由 $V_\\ell$ 诱导的信道。实际输出信道是对全部结果取平均所得的信道。\n\n对每个固定的 $0<\\delta<1$，令 $M_N=\\lfloor N^{2-\\delta}\\rfloor$。是否存在不依赖于未知酉门的确定性估计后制备协议 $\\mathsf P_{N,M_N}$，使最坏情形的整体 Choi–Jamiołkowski 保真度满足\n\n$$\n  \\lim_{N\\to\\infty}\\inf_{U\\in\\mathrm{SU}(d)}\n  F_{\\mathrm{CJ}}\\!\\left(\n      \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n      \\mathcal U_U^{\\otimes M_N}\n  \\right)=1.\n$$",
+      "title": "特殊酉门的估计后制备超复制"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-075551-6615-EstimatePrepareSuperReplicationOfSpecialUnitaryGates",
+  "review_scope": {
+    "boundary_cases": "The one-dimensional gate channel is the identity. A larger positive exponent deficit is covered by retaining fewer copies, since the squared overlap lies between zero and one. Early query counts affect neither the limit nor the choice of eventual threshold.",
+    "correspondence": {
+      "conclusion": "The worst-case global root Choi fidelity of the joint output tends to one. The Lean statement expresses it through eventual lower bounds holding simultaneously for every true gate.",
+      "correspondence": "The matrix definitions specialize the process model to a scalar output tester and compute the normalized pure-target fidelity of its prepared mixture. The existential tester and estimates are placed before the universally quantified true gate.",
+      "definitions": "The gate family consists of conjugation channels of special unitary matrices. Section Four defines estimate and prepare by the tensor power of a single classically estimated channel. Appendix H supplies the scalar Choi trace pairing.",
+      "hypotheses": "For each dimension and each fixed positive exponent deficit below one, use a deterministic measurement that queries the same gate and then prepares copies from its classical estimate. Normalization is required across all independent channel inputs.",
+      "reviewer": "site-review-_6OqQ3IDupynSgdReI3zg91J99RKeIkjS2muF-eprbk",
+      "scope": "The frozen proposition captures the affirmative general-dimension estimate-and-prepare conjecture. The source establishes the qubit and qubit phase gate cases. The coherent universal scheme and the amplitude-damping conjecture have different requirements and serve as background.",
+      "source_statement": "The four authors of Cloning Quantum Channels explicitly conjecture the estimate-and-prepare extension to special unitary gates of general dimension in the last paragraph after Equation Sixty-One, on page twelve."
+    },
+    "dependencies": "The target imports Mathlib for finite complex matrices, positive semidefiniteness, trace, determinant, real powers, natural floor and real square root. The paper’s channel and process definitions fix the mathematical interpretation.",
+    "domains": "The dimension, query count, output count and number of classical outcomes are natural numbers, with dimension at least two and eventual positive query count. The deficit and the error are real, and the gate and Choi matrices are complex.",
+    "nonvacuity": "The gate set contains the identity, and every query slot admits the identity channel. Tester normalization excludes zero outcomes. An arbitrarily small positive error forces uniform high fidelity on the whole gate family.",
+    "preparer": "site-publication-3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
+    "reviewer": "site-review-_6OqQ3IDupynSgdReI3zg91J99RKeIkjS2muF-eprbk",
+    "source_sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb",
+    "target_digest": "94d09fd87e83299a66e00967a2198102362dbc70a5649a24b13808bc7b6ecd44"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pavel Sekatski",
+      "Yelena Guryanova",
+      "Naga Bhavya Teja Kothakonda",
+      "Michalis Skotiniotis"
+    ],
+    "locator": "Section Four, subsection B, part one, page twelve, final paragraph after Equation Sixty-One.",
+    "path": "README.md",
+    "prior_credit": "The authors obtain a parallel estimate-and-prepare protocol for all qubit unitaries in the same subsection. The next part treats the qubit phase subgroup. The authors cite Chiribella, Yang and Huang for coherent universal unitary gate super-replication and review that method in Section Five, subsection A.",
+    "revision": "3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
+    "sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb"
+  },
+  "source_digest": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb",
+  "sources": {
+    "README.md": {
+      "sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev GateMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev ChoiIndex (d N : ℕ) := Fin N → Fin d × Fin d\n\nabbrev TesterMatrix (d N : ℕ) := Matrix (ChoiIndex d N) (ChoiIndex d N) ℂ\n\ndef gateIsSpecialUnitary {d : ℕ} (U : GateMatrix d) : Prop :=\n  U.conjTranspose * U = 1 ∧ U.det = 1\n\n/-- An unnormalized channel Choi matrix has identity reference marginal. -/\ndef isGateChannelChoi {d : ℕ} (J : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    Prop :=\n  J.PosSemidef ∧\n    ∀ r r' : Fin d,\n      ∑ o : Fin d, J (r, o) (r', o) = if r = r' then 1 else 0\n\n/-- Unnormalized Choi matrix for conjugation by a unitary gate. -/\ndef unitaryGateChoi {d : ℕ} (U : GateMatrix d) :\n    Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n  fun x y => U x.2 x.1 * star (U y.2 y.1)\n\n/-- The input channel slots may be filled by independent channels. -/\ndef gateTesterInput {d N : ℕ}\n    (J : Fin N → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) :\n    TesterMatrix d N :=\n  fun x y => ∏ i : Fin N, J i (x i) (y i)\n\n/-- The scalar-output Choi pairing from the process representation. -/\ndef gateTesterWeight {d N : ℕ} (W : TesterMatrix d N)\n    (J : Fin N → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : ℂ :=\n  Matrix.trace (W * (gateTesterInput J).transpose)\n\n/-- Each outcome is completely positive and the total process is deterministic. -/\ndef isGateTester {d N L : ℕ} (W : Fin L → TesterMatrix d N) : Prop :=\n  (∀ l : Fin L, (W l).PosSemidef) ∧\n    ∀ J : Fin N → Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      (∀ i : Fin N, isGateChannelChoi (J i)) →\n        ∑ l : Fin L, gateTesterWeight (W l) J = 1\n\n/-- The squared Choi-state fidelity of a prepared gate and the true gate. -/\nnoncomputable def unitaryGateOverlap {d : ℕ} (U V : GateMatrix d) : ℝ :=\n  Complex.normSq (Matrix.trace (U.conjTranspose * V)) / (d : ℝ) ^ 2\n\n/-- The paper uses root fidelity. Its square is linear in the prepared\nmixture because the ideal unitary channel has a pure Choi state. -/\nnoncomputable def estimatePrepareFidelity {d N L : ℕ} (M : ℕ)\n    (W : Fin L → TesterMatrix d N) (estimate : Fin L → GateMatrix d)\n    (U : GateMatrix d) : ℝ :=\n  Real.sqrt (∑ l : Fin L,\n    (gateTesterWeight (W l) (fun _ : Fin N => unitaryGateChoi U)).re *\n      (unitaryGateOverlap U (estimate l)) ^ M)\n\n/-- Existence of deterministic estimate-and-prepare protocols with fidelity\ntending uniformly to one at every strictly superlinear subquadratic power. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ∀ δ : ℝ, 0 < δ → δ < 1 →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N₀ : ℕ, 1 ≤ N₀ ∧\n          ∀ N : ℕ, N₀ ≤ N →\n            ∃ (L : ℕ) (W : Fin L → TesterMatrix d N)\n              (estimate : Fin L → GateMatrix d),\n              isGateTester W ∧\n              (∀ l : Fin L, gateIsSpecialUnitary (estimate l)) ∧\n              ∀ U : GateMatrix d, gateIsSpecialUnitary U →\n                1 - ε ≤ estimatePrepareFidelity\n                  (Nat.floor (Real.rpow (N : ℝ) (2 - δ))) W estimate U\n",
+    "state": "preparing",
+    "target_digest": "94d09fd87e83299a66e00967a2198102362dbc70a5649a24b13808bc7b6ecd44"
+  },
+  "target_id": "proposition"
+}

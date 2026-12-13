@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "94d09fd87e83299a66e00967a2198102362dbc70a5649a24b13808bc7b6ecd44",
-      "source": {
-        "revision": "3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
-        "path": "README.md",
-        "sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb",
-        "authors": [
-          "Pavel Sekatski",
-          "Yelena Guryanova",
-          "Naga Bhavya Teja Kothakonda",
-          "Michalis Skotiniotis"
-        ],
-        "locator": "Section Four, subsection B, part one, page twelve, final paragraph after Equation Sixty-One.",
-        "prior_credit": "The authors obtain a parallel estimate-and-prepare protocol for all qubit unitaries in the same subsection. The next part treats the qubit phase subgroup. The authors cite Chiribella, Yang and Huang for coherent universal unitary gate super-replication and review that method in Section Five, subsection A."
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $d\\ge 2$. An unknown $U\\in\\mathrm{SU}(d)$ induces the gate channel $\\mathcal U_U(X)=UXU^\\dagger$. An estimate-and-prepare protocol queries that channel $N$ times, obtains a classical outcome $\\ell$ specifying an estimate $V_\\ell\\in\\mathrm{SU}(d)$ and prepares $M_N$ copies of the channel induced by $V_\\ell$. The resulting channel averages over all outcomes.\n\nFor every fixed $0<\\delta<1$, set $M_N=\\lfloor N^{2-\\delta}\\rfloor$. Do there exist deterministic estimate-and-prepare protocols $\\mathsf P_{N,M_N}$, independent of the unknown gate, whose worst-case global Choi–Jamiołkowski fidelity satisfies\n\n$$\n  \\lim_{N\\to\\infty}\\inf_{U\\in\\mathrm{SU}(d)}\n  F_{\\mathrm{CJ}}\\!\\left(\n      \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n      \\mathcal U_U^{\\otimes M_N}\n  \\right)=1.\n$$",
@@ -38,7 +23,46 @@
           "title": "特殊酉门的估计后制备超复制",
           "value": "此问考察对未知酉门的经典估计能否在任意固定维数支持确定性复制，使复制增长指数任意接近二。它把酉门估计与整体复制保真度联系起来。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The one-dimensional gate channel is the identity. A larger positive exponent deficit is covered by retaining fewer copies, since the squared overlap lies between zero and one. Early query counts affect neither the limit nor the choice of eventual threshold.",
+        "correspondence": {
+          "conclusion": "The worst-case global root Choi fidelity of the joint output tends to one. The Lean statement expresses it through eventual lower bounds holding simultaneously for every true gate.",
+          "correspondence": "The matrix definitions specialize the process model to a scalar output tester and compute the normalized pure-target fidelity of its prepared mixture. The existential tester and estimates are placed before the universally quantified true gate.",
+          "definitions": "The gate family consists of conjugation channels of special unitary matrices. Section Four defines estimate and prepare by the tensor power of a single classically estimated channel. Appendix H supplies the scalar Choi trace pairing.",
+          "hypotheses": "For each dimension and each fixed positive exponent deficit below one, use a deterministic measurement that queries the same gate and then prepares copies from its classical estimate. Normalization is required across all independent channel inputs.",
+          "reviewer": "site-review-_6OqQ3IDupynSgdReI3zg91J99RKeIkjS2muF-eprbk",
+          "scope": "The frozen proposition captures the affirmative general-dimension estimate-and-prepare conjecture. The source establishes the qubit and qubit phase gate cases. The coherent universal scheme and the amplitude-damping conjecture have different requirements and serve as background.",
+          "source_statement": "The four authors of Cloning Quantum Channels explicitly conjecture the estimate-and-prepare extension to special unitary gates of general dimension in the last paragraph after Equation Sixty-One, on page twelve."
+        },
+        "dependencies": "The target imports Mathlib for finite complex matrices, positive semidefiniteness, trace, determinant, real powers, natural floor and real square root. The paper’s channel and process definitions fix the mathematical interpretation.",
+        "domains": "The dimension, query count, output count and number of classical outcomes are natural numbers, with dimension at least two and eventual positive query count. The deficit and the error are real, and the gate and Choi matrices are complex.",
+        "evidence": {
+          "audit_sha256": "39efba4b37aedd4f3d2ace920d33407beca707315793209265b16ba23c532c4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "664a3b58ff1b421bbfd3fb1ebc2533f3990632c0364baa7c29c3a6e8d1e65f8c"
+        },
+        "nonvacuity": "The gate set contains the identity, and every query slot admits the identity channel. Tester normalization excludes zero outcomes. An arbitrarily small positive error forces uniform high fidelity on the whole gate family.",
+        "preparer": "site-publication-3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
+        "reviewer": "site-review-_6OqQ3IDupynSgdReI3zg91J99RKeIkjS2muF-eprbk",
+        "source_sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb",
+        "target_digest": "94d09fd87e83299a66e00967a2198102362dbc70a5649a24b13808bc7b6ecd44"
+      },
+      "source": {
+        "authors": [
+          "Pavel Sekatski",
+          "Yelena Guryanova",
+          "Naga Bhavya Teja Kothakonda",
+          "Michalis Skotiniotis"
+        ],
+        "locator": "Section Four, subsection B, part one, page twelve, final paragraph after Equation Sixty-One.",
+        "path": "README.md",
+        "prior_credit": "The authors obtain a parallel estimate-and-prepare protocol for all qubit unitaries in the same subsection. The next part treats the qubit phase subgroup. The authors cite Chiribella, Yang and Huang for coherent universal unitary gate super-replication and review that method in Section Five, subsection A.",
+        "revision": "3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
+        "sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb"
+      },
+      "state": "ready",
+      "target_digest": "94d09fd87e83299a66e00967a2198102362dbc70a5649a24b13808bc7b6ecd44"
     }
   }
 }

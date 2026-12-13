@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension one the gate channel is the identity. Multiplying a unitary matrix by a global phase preserves the channel, so special-unitary representatives suffice.",
+      "clause": "gate-family-and-classical-estimate",
+      "conclusion": "Every classical outcome determines one gate estimate for all prepared copies, and the output is the unconditional probabilistic mixture.",
+      "definitions": "Adjoint times the matrix is the identity and the determinant is one. These conditions identify the special unitary matrices in the chosen basis.",
+      "dependencies": "The matrix channel convention is conjugation as in Equation Fifty-Seven. Its unnormalized Choi coordinates are given by unitaryGateChoi.",
+      "hypotheses": "The true gate and every outcome estimate are special unitary in the same dimension. Each true query uses the channel of the same matrix.",
+      "nonvacuity": "The identity is an admissible gate and every dimension under consideration has other special unitary gates as well.",
+      "quantifiers": "The closed target ranges over every fixed natural dimension at least two, then over every true gate after choosing a tester and its estimates.",
+      "scope_and_credit": "Sekatski, Guryanova, Kothakonda and Skotiniotis conjecture the extension after Equation Sixty-One. Equation Forty-Nine specifies the estimate-and-prepare restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal reference entries equal one, the off-diagonal entries vanish, and unitary Choi matrices satisfy the same condition.",
+      "clause": "channel-choi-operators",
+      "conclusion": "The sum over matching output indices imposes the identity on the reference indices and distinguishes the input and output spaces.",
+      "definitions": "A matrix indexed by reference and output pairs represents a channel exactly when it is positive semidefinite and its output partial trace is the reference identity.",
+      "dependencies": "Positive semidefiniteness and the reference marginal use the Choi representation of complete positivity and trace preservation in Section Two and Appendix H.",
+      "hypotheses": "The tester uses unnormalized Choi operators for square channels of the fixed dimension. Trace preservation fixes the output marginal without a dimension denominator.",
+      "nonvacuity": "The identity channel supplies a valid Choi operator in every slot, so the tester normalization is tested on a populated set.",
+      "quantifiers": "The input channel matrices are specified independently for each of the finitely many query slots.",
+      "scope_and_credit": "The authors use normalized Choi states in the fidelity definition. The reviewer checked the separate unnormalized convention in the tester pairing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity-channel tuple forces the outcome set to be nonempty, even though its size is expressed as a natural number.",
+      "clause": "deterministic-tester-and-query-pairing",
+      "conclusion": "Positive semidefinite effects implement completely positive scalar functionals. Their trace pairings with valid inputs are real and nonnegative, and the total tester has unit mass.",
+      "definitions": "The input operator has entrywise products across slots, and the scalar output is the trace of the effect times the ordinary transpose of the resulting tensor product.",
+      "dependencies": "Appendix H expresses a general process through a positive Choi operator and the transposed-input pairing. Scalar output reduces trace preservation to the displayed normalization.",
+      "hypotheses": "The independently chosen slot inputs are completely positive and trace preserving. The weights for the actual unknown gate specialize all slots to its Choi operator.",
+      "nonvacuity": "One effect equal to the identity on the Choi space divided by the fixed trace of a valid tensor product gives a normalized one-outcome tester.",
+      "quantifiers": "Every outcome effect is positive semidefinite and the total probability is one for every independently chosen tuple of channel inputs.",
+      "scope_and_credit": "Section Two allows general query processes, including causally ordered strategies. The target preserves that class while enforcing classical output before preparation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identical estimate gives overlap one, and a trace-orthogonal estimate gives zero overlap for positive output count. The dimension denominator is nonzero.",
+      "clause": "global-root-choi-fidelity",
+      "conclusion": "The squared global fidelity is the weighted sum of the overlaps raised to the copy count. Taking the real square root yields the paper’s fidelity convention.",
+      "definitions": "The squared overlap of two normalized unitary Choi states is the squared modulus of the trace of the adjoint true gate times the estimate divided by the dimension squared.",
+      "dependencies": "Equations One and Three define root Choi fidelity. Equation Forty-Nine supplies the output mixture, and tensor products multiply the pure-state overlaps.",
+      "hypotheses": "The ideal Choi state is pure, and the state prepared after an outcome is the tensor power of its estimated gate Choi state.",
+      "nonvacuity": "All weights are nonnegative and sum to one, and every normalized squared overlap lies between zero and one.",
+      "quantifiers": "For each true gate the sum is over all classical outcomes of the same fixed tester, with each probability evaluated using that gate in all slots.",
+      "scope_and_credit": "The formula is an exact specialization of the authors’ fidelity and mixture definitions to a pure ideal joint output. Equation Sixty-One is a lower bound for the qubit example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Partitions may be refined as the output count grows. Empty cells can be discarded and any null effect contributes zero to the probability sum.",
+      "clause": "finite-classical-outcomes",
+      "conclusion": "The finite replacement preserves positivity and deterministic normalization and can approximate squared fidelity arbitrarily closely for every true gate at once.",
+      "definitions": "A measurable partition of the compact special unitary group groups outcomes, sums or integrates their Choi effects, and assigns one unitary representative to each nonempty cell.",
+      "dependencies": "This approximation uses the covariant estimate framework in Section Four and the linear dependence on outcome effects in the pairing and squared fidelity.",
+      "hypotheses": "The powered overlap is jointly continuous on the compact product for each fixed output count. Uniform continuity bounds the change in squared fidelity over the whole family.",
+      "nonvacuity": "The compact gate group is nonempty and admits finite covers at every positive resolution, with a representative for each nonempty cell.",
+      "quantifiers": "For each fixed dimension and query and output count, the finite outcome set and its estimates are selected before any quantification over the unknown gate.",
+      "scope_and_credit": "The source’s continuous qubit estimator motivates this encoding. Converting its outcome model to finite effects is a fidelity-preserving approximation for the asymptotic existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For larger positive deficits, keeping fewer outputs preserves or increases fidelity because each squared overlap is between zero and one. The quadratic endpoint is outside the stated scaling.",
+      "clause": "copy-count-and-exponent-range",
+      "conclusion": "This gives every strictly superlinear subquadratic power, as proposed immediately after the qubit bound. Rounding the count changes it by less than one.",
+      "definitions": "The copy count is the natural floor of the real power of the query count with exponent two minus the fixed deficit.",
+      "dependencies": "The exponent comes from page twelve following Equation Sixty-One, and the worst-case asymptotic replication convention is stated in Equations Seven and Eight.",
+      "hypotheses": "Only the asymptotic range of positive query counts is used, allowing real powers of positive bases and integer output counts.",
+      "nonvacuity": "There are admissible deficits between zero and one. At positive query counts the rounded copy count is positive and eventually exceeds the query count.",
+      "quantifiers": "The target ranges over every fixed real deficit strictly between zero and one, with the dimension chosen before the deficit and the query count tending to infinity.",
+      "scope_and_credit": "The paper proposes the same positive-deficit scaling for all fixed dimensions in its conjecture. The Lean target takes the affirmative existence direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Thresholds can be replaced by increasing thresholds over a sequence of decreasing errors. Selecting a tester at each query count then gives a single protocol sequence approaching unit fidelity.",
+      "clause": "uniform-worst-case-limit",
+      "conclusion": "The inequality has the affirmative direction. Fidelity is at most one, so eventual uniform lower bounds arbitrarily near one yield the stated limit.",
+      "definitions": "The lower bound one minus the error is an eventual bound for the infimum of global root Choi fidelity over the full fixed-dimensional gate family.",
+      "dependencies": "Equations Five and Seven use the worst case over the family. The paragraph after Equation Sixty-One sets the limiting score to one for the qubit construction and proposes the same task for general dimension.",
+      "hypotheses": "Tester positivity and normalization hold independently of the unknown gate, and the estimates are special unitary before the actual true gate is chosen.",
+      "nonvacuity": "Positive errors smaller than one require a genuine fidelity lower bound on a nonempty gate domain, and every natural threshold admits arbitrarily large query counts.",
+      "quantifiers": "For each positive error there is one positive threshold. At every query count beyond it one tester and its estimates must meet the bound simultaneously for all true gates.",
+      "scope_and_credit": "The cited coherent universal scheme uses a different process class. The qubit and phase-gate constructions give narrower families than the conjecture being registered.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "664a3b58ff1b421bbfd3fb1ebc2533f3990632c0364baa7c29c3a6e8d1e65f8c",
+  "repository": "lean4human/L4H-20261213-075551-6615-EstimatePrepareSuperReplicationOfSpecialUnitaryGates",
+  "reviewer_operation": "site-review-_6OqQ3IDupynSgdReI3zg91J99RKeIkjS2muF-eprbk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source authors propose extending the preceding qubit scaling result to the full family of special unitary gates in each fixed dimension. The clauses account for that full family, the deterministic general measurement, the classical estimation step, the integer output scaling and the global worst-case root Choi fidelity. Finite coarse graining preserves normalization and makes the loss in squared fidelity uniformly small at each fixed query and output count. If Equation Forty-Nine allows arbitrary channel estimates, replace each coarse grained estimate by a closest unitary Choi state in fidelity. The triangle inequality for trace distance and the pure-state fidelity bounds show that its squared overlap deficit increases by at most a factor of four. The deficit after taking a tensor power is comparable, with absolute constants, to the smaller of one and the copy count times the single-copy deficit. Thus this replacement also preserves uniform convergence to unit fidelity. The eventual error formulation permits choosing a single sequence of protocols by assigning progressively smaller tolerances at increasing thresholds.",
+  "source_digest": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb",
+  "target_id": "proposition"
+}

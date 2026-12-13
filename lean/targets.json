@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-075551-6615-EstimatePrepareSuperReplicationOfSpecialUnitaryGates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "94d09fd87e83299a66e00967a2198102362dbc70a5649a24b13808bc7b6ecd44",
+      "source": {
+        "revision": "3cd65238acd5dd8d64d9b0993dffdc9c853564ff",
+        "path": "README.md",
+        "sha256": "44d00bcf9504a12a7c3a7b6c29c89b6c65737d3979909a19cb29df3feef078fb",
+        "authors": [
+          "Pavel Sekatski",
+          "Yelena Guryanova",
+          "Naga Bhavya Teja Kothakonda",
+          "Michalis Skotiniotis"
+        ],
+        "locator": "Section Four, subsection B, part one, page twelve, final paragraph after Equation Sixty-One.",
+        "prior_credit": "The authors obtain a parallel estimate-and-prepare protocol for all qubit unitaries in the same subsection. The next part treats the qubit phase subgroup. The authors cite Chiribella, Yang and Huang for coherent universal unitary gate super-replication and review that method in Section Five, subsection A."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $d\\ge 2$. An unknown $U\\in\\mathrm{SU}(d)$ induces the gate channel $\\mathcal U_U(X)=UXU^\\dagger$. An estimate-and-prepare protocol queries that channel $N$ times, obtains a classical outcome $\\ell$ specifying an estimate $V_\\ell\\in\\mathrm{SU}(d)$ and prepares $M_N$ copies of the channel induced by $V_\\ell$. The resulting channel averages over all outcomes.\n\nFor every fixed $0<\\delta<1$, set $M_N=\\lfloor N^{2-\\delta}\\rfloor$. Do there exist deterministic estimate-and-prepare protocols $\\mathsf P_{N,M_N}$, independent of the unknown gate, whose worst-case global Choi–Jamiołkowski fidelity satisfies\n\n$$\n  \\lim_{N\\to\\infty}\\inf_{U\\in\\mathrm{SU}(d)}\n  F_{\\mathrm{CJ}}\\!\\left(\n      \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n      \\mathcal U_U^{\\otimes M_N}\n  \\right)=1.\n$$",
+          "title": "Estimate-and-prepare super-replication of special unitary gates",
+          "value": "The question asks whether a classical estimate of the unknown gate carries enough information for deterministic replication at powers approaching two in every fixed dimension. It links unitary gate estimation with global replication fidelity."
+        },
+        "zh": {
+          "statement": "固定整数 $d\\ge 2$。未知矩阵 $U\\in\\mathrm{SU}(d)$ 所诱导的酉门信道为 $\\mathcal U_U(X)=UXU^\\dagger$。估计后制备协议查询该信道 $N$ 次，得到一个给出估计 $V_\\ell\\in\\mathrm{SU}(d)$ 的经典结果 $\\ell$，随后制备 $M_N$ 份由 $V_\\ell$ 诱导的信道。实际输出信道是对全部结果取平均所得的信道。\n\n对每个固定的 $0<\\delta<1$，令 $M_N=\\lfloor N^{2-\\delta}\\rfloor$。是否存在不依赖于未知酉门的确定性估计后制备协议 $\\mathsf P_{N,M_N}$，使最坏情形的整体 Choi–Jamiołkowski 保真度满足\n\n$$\n  \\lim_{N\\to\\infty}\\inf_{U\\in\\mathrm{SU}(d)}\n  F_{\\mathrm{CJ}}\\!\\left(\n      \\mathsf P_{N,M_N}[\\mathcal U_U^{\\times N}],\\,\n      \\mathcal U_U^{\\otimes M_N}\n  \\right)=1.\n$$",
+          "title": "特殊酉门的估计后制备超复制",
+          "value": "此问考察对未知酉门的经典估计能否在任意固定维数支持确定性复制，使复制增长指数任意接近二。它把酉门估计与整体复制保真度联系起来。"
+        }
+      }
+    }
+  }
 }
